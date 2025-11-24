@@ -12,7 +12,7 @@
     <section>
         <div id="div-personajes" class="click">
             <div class="GranLider">
-                <img src="personajes_medio/GranLider.png" alt="Gran Lider" id="Gran-Lider"
+                <img src="personajes_medio/GranLider.png" alt="Gran Lider" id="Gran-Lider" class="click"
                     ruta="personajes_completo/GranLider.png" datos="datos_personaje/Datos_granLider.png">
             </div>
             <div class="Constructor">
@@ -20,28 +20,28 @@
                     datos="datos_personaje/Datos_constructor.png">
             </div>
             <div class="Herrero">
-                <img src="personajes_medio/Herrero.png" alt="Herrero" id="Herrero"
+                <img src="personajes_medio/Herrero.png" alt="Herrero" id="Herrero" class="click"
                     ruta="personajes_completo/Herrero.png" datos="datos_personaje/Datos_herrero.png">
             </div>
             <div class="Mercadera">
-                <img src="personajes_medio/Mercadera.png" alt=" Mercadera" id="Mercadera"
+                <img src="personajes_medio/Mercadera.png" alt=" Mercadera" id="Mercadera" class="click"
                     ruta="personajes_completo/Mercadera.png" datos="datos_personaje/Datos_mercadera.png">
             </div>
             <div class="Sabio">
-                <img src="personajes_medio/Sabio.png" alt="Sabio" id="Sabio" ruta="personajes_completo/Sabio.png"
-                    datos="datos_personaje/Datos_sabio.png">
+                <img src="personajes_medio/Sabio.png" alt="Sabio" id="Sabio" class="click"
+                    ruta="personajes_completo/Sabio.png" datos="datos_personaje/Datos_sabio.png">
             </div>
             <div class="Sicario">
-                <img src="personajes_medio/Sicario.png" alt="Sicario" id="Sicario"
+                <img src="personajes_medio/Sicario.png" alt="Sicario" id="Sicario" class="click"
                     ruta="personajes_completo/Sicario.png" datos="datos_personaje/Datos_sicario.png">
             </div>
             <div class="Bandido">
-                <img src="personajes_medio/Bandido.png" alt="Bandido" id="Bandido"
+                <img src="personajes_medio/Bandido.png" alt="Bandido" id="Bandido" class="click"
                     ruta="personajes_completo/Bandido.png" datos="datos_personaje/Datos_bandido.png">
             </div>
             <div class="Minero">
-                <img src="personajes_medio/Minero.png" alt="Minero" id="Minero" ruta="personajes_completo/Minero.png"
-                    datos="datos_personaje/Datos_minero.png">
+                <img src="personajes_medio/Minero.png" alt="Minero" id="Minero" class="click"
+                    ruta="personajes_completo/Minero.png" datos="datos_personaje/Datos_minero.png">
             </div>
         </div>
 
@@ -123,7 +123,7 @@
             box-sizing: border-box;
             padding-inline: calc(var(--s)/10) 0;
             object-fit: cover;
-            border-radius: 20px;
+            border-radius: 30px;
             transform: perspective(350px) rotateY(calc(var(--_i, 1)*10deg));
             transition: .5s;
         }
@@ -249,9 +249,9 @@
         document.querySelectorAll(".click").forEach(el => {
             el.addEventListener("click", e => {
                 const id = e.target.getAttribute("id");
-                const ruta = e.target.getAttribute("ruta")
-                const datos = e.target.getAttribute("datos")
-                const alt = e.target.getAttribute("alt")
+                const ruta = e.target.getAttribute("ruta");
+                const datos = e.target.getAttribute("datos");
+                const alt = e.target.getAttribute("alt");
 
                 if (id === "Gran-Lider") {
                     imgPersonaje.src = ruta;
