@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selector Personaje</title>
+</head>
+
+<body>
+
+    <section>
+        <div id="div-personajes" class="click">
+            <div class="GranLider">
+                <img src="personajes_medio/GranLider.png" alt="Gran Lider" id="Gran-Lider"
+                    ruta="personajes_completo/GranLider.png" datos="datos_personaje/Datos_granLider.png">
+            </div>
+            <div class="Constructor">
+                <img src="" alt="Constructor" id="Constructor" ruta="personajes_completo/Datos_constructor.png"
+                    datos="datos_personaje/Datos_constructor.png">
+            </div>
+            <div class="Herrero">
+                <img src="personajes_medio/Herrero.png" alt="Herrero" id="Herrero"
+                    ruta="personajes_completo/Herrero.png" datos="datos_personaje/Datos_herrero.png">
+            </div>
+            <div class="Mercadera">
+                <img src="personajes_medio/Mercadera.png" alt=" Mercadera" id="Mercadera"
+                    ruta="personajes_completo/Mercadera.png" datos="datos_personaje/Datos_mercadera.png">
+            </div>
+            <div class="Sabio">
+                <img src="personajes_medio/Sabio.png" alt="Sabio" id="Sabio" ruta="personajes_completo/Sabio.png"
+                    datos="datos_personaje/Datos_sabio.png">
+            </div>
+            <div class="Sicario">
+                <img src="personajes_medio/Sicario.png" alt="Sicario" id="Sicario"
+                    ruta="personajes_completo/Sicario.png" datos="datos_personaje/Datos_sicario.png">
+            </div>
+            <div class="Bandido">
+                <img src="personajes_medio/Bandido.png" alt="Bandido" id="Bandido"
+                    ruta="personajes_completo/Bandido.png" datos="datos_personaje/Datos_bandido.png">
+            </div>
+            <div class="Minero">
+                <img src="personajes_medio/Minero.png" alt="Minero" id="Minero" ruta="personajes_completo/Minero.png"
+                    datos="datos_personaje/Datos_minero.png">
+            </div>
+        </div>
+
+        <div id="div-datos-personaje">
+            <div>
+                <img src="" alt="" id="img-personaje">
+            </div>
+            <div>
+                <img src="" alt="" id="img-datos-personaje">
+                <input type="button" value="Continuar" id="btn-1">
+            </div>
+        </div>
+    </section>
+
+    <style>
+        :root {
+            --btnFuenteColor: #4A2E00;
+            --fondoMenu: #695636c4;
+            --fondoPersonaje: #8B6F2A;
+            --fondoPersonajeGrande: #4C5A22;
+            --gradienteBtn1: #bf953f;
+            --gradienteBtn2: #faf080;
+            --gradienteBtn3: #b38728;
+            --gradienteBtn4: #fbf5b7;
+            --gradienteBtn5: #aa771c;
+        }
+
+        body {
+            background-image: url(fondo-plano.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+        }
+
+        section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            border: solid 6px;
+        }
+
+        #btn-1 {
+            width: 350px;
+            height: 40px;
+            border: none;
+            background: linear-gradient(to right, var(--gradienteBtn1), var(--gradienteBtn2), var(--gradienteBtn3), var(--gradienteBtn4), var(--gradienteBtn5));
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--btnFuenteColor);
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+            transition-duration: 3s;
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.144);
+            background-size: 200% 200%;
+            text-decoration: none;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            margin-bottom: 30px;
+            border-width: 4px;
+            border-style: solid;
+            border-image: linear-gradient(to left, var(--gradienteIzq), var(--gradienteDrch)) 1;
+        }
+
+        #btn-1:hover {
+            transition-duration: 3s;
+            animation: gradient 5s ease infinite;
+            background-position: right;
+        }
+
+        #div-personajes>div>img {
+            --s: 180px;
+            display: block;
+            margin: auto;
+            width: var(--s);
+            margin-top: 34px;
+            aspect-ratio: 1;
+            box-sizing: border-box;
+            padding-inline: calc(var(--s)/10) 0;
+            object-fit: cover;
+            border-radius: 20px;
+            transform: perspective(350px) rotateY(calc(var(--_i, 1)*10deg));
+            transition: .5s;
+        }
+
+        #div-personajes>div>img:hover {
+            --_i: -1;
+            padding-inline: 0 calc(var(--s)/10);
+        }
+
+        #div-personajes>div:hover {
+            transform: scale(0.95);
+            border-radius: 30px;
+            transition: .5s;
+            box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+            background-position: top;
+            cursor: pointer;
+        }
+
+        #div-personajes {
+            border-right: solid 3px;
+        }
+
+        #div-personajes>div:nth-of-type(1) {
+            background-image: url(fondo/Fondo_Gran_Lider.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        #div-personajes>div:nth-of-type(3) {
+            background-image: url(fondo/Fondo_Herrero.webp);
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        #div-personajes>div:nth-of-type(4) {
+            background-image: url(fondo/Fondo_Comerciante.webp);
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        #div-personajes>div:nth-of-type(5) {
+            background-image: url(fondo/Fondo_Sabio.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        #div-personajes>div:nth-of-type(6) {
+            background-image: url(fondo/Fondo_Asesino.webp);
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        #div-personajes>div:nth-of-type(7) {
+            background-image: url(fondo/Fondo_Bandido.webp);
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        #div-personajes>div:nth-of-type(8) {
+            background-image: url(fondo/Fondo_Minero.webp);
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        #div-personajes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            text-align: center;
+            padding: 5px;
+        }
+
+        #div-datos-personaje {
+            display: grid;
+            grid-template-rows: repeat(2, 1fr);
+            text-align: center;
+            padding: 5px;
+        }
+
+        #div-personajes>div {
+            margin: 2.5px;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            transition: background-position 0.8s ease-in-out;
+        }
+
+        #div-datos-personaje>div:first-of-type>img {
+            width: 300px;
+        }
+
+        #div-datos-personaje>div:last-of-type>img {
+            width: 525px;
+            display: block;
+            margin: auto;
+        }
+
+        #div-datos-personaje>div:last-of-type {
+            background-color: var(--fondoPersonaje);
+        }
+
+        section>div {
+            width: 95vh;
+            height: 95vh;
+            background-color: var(--fondoPersonaje);
+        }
+
+        section>div>div {
+            background-color: var(--fondoPersonajeGrande);
+        }
+    </style>
+
+    <script>
+        var imgPersonaje = document.getElementById("img-personaje");
+        var imgDatosPersonaje = document.getElementById("img-datos-personaje");
+
+        // estos son por defecto
+        imgPersonaje.src = "personajes_completo/No_personaje.png";
+        imgPersonaje.alt = "No personaje";
+
+        imgDatosPersonaje.src = "datos_personaje/No_datos.png";
+        imgDatosPersonaje.alt = "No datos";
+
+        document.querySelectorAll(".click").forEach(el => {
+            el.addEventListener("click", e => {
+                const id = e.target.getAttribute("id");
+                const ruta = e.target.getAttribute("ruta")
+                const datos = e.target.getAttribute("datos")
+                const alt = e.target.getAttribute("alt")
+
+                if (id === "Gran-Lider") {
+                    imgPersonaje.src = ruta;
+                    imgDatosPersonaje.src = datos;
+                    imgPersonaje.alt = alt;
+                    imgDatosPersonaje.alt = alt;
+                } else if (id === "Constructor") {
+                    // imgPersonaje.src = ruta;
+                    imgDatosPersonaje.src = datos;
+                    imgPersonaje.alt = alt;
+                    imgDatosPersonaje.alt = alt;
+                } else if (id === "Herrero") {
+                    imgPersonaje.src = ruta;
+                    imgDatosPersonaje.src = datos;
+                    imgPersonaje.alt = alt;
+                    imgDatosPersonaje.alt = alt;
+                } else if (id === "Mercadera") {
+                    imgPersonaje.src = ruta;
+                    imgDatosPersonaje.src = datos;
+                    imgPersonaje.alt = alt;
+                    imgDatosPersonaje.alt = alt;
+                } else if (id === "Sabio") {
+                    imgPersonaje.src = ruta;
+                    imgDatosPersonaje.src = datos;
+                    imgPersonaje.alt = alt;
+                    imgDatosPersonaje.alt = alt;
+                } else if (id === "Sicario") {
+                    imgPersonaje.src = ruta;
+                    imgDatosPersonaje.src = datos;
+                    imgPersonaje.alt = alt;
+                    imgDatosPersonaje.alt = alt;
+                } else if (id === "Bandido") {
+                    imgPersonaje.src = ruta;
+                    imgDatosPersonaje.src = datos;
+                    imgPersonaje.alt = alt;
+                    imgDatosPersonaje.alt = alt;
+                } else if (id === "Minero") {
+                    imgPersonaje.src = ruta;
+                    imgDatosPersonaje.src = datos;
+                    imgPersonaje.alt = alt;
+                    imgDatosPersonaje.alt = alt;
+                } else {
+                    imgPersonaje.src = "personajes_completo/No_personaje.png";
+                    imgPersonaje.alt = "No personaje";
+                }
+
+            });
+
+        });
+    </script>
+</body>
+
+
+</html>

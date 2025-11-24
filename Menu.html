@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronoverse</title>
+</head>
+
+<body>
+    <img src="Logo.png" alt="Logo Juego" id="logo">
+
+    <div id="div-central">
+        <div>
+            <button class="btn-1" id="btn-jugar">
+                Jugar
+            </button>
+        </div>
+
+        <div class="btn-div">
+            <button class="btn-1">
+                Configuracion
+            </button>
+
+            <button class="btn-1">
+                Reglas
+            </button>
+        </div>
+
+        <div class="btn-div">
+            <button class="btn-1">
+                Creditos
+            </button>
+
+            <button class="btn-1">
+                Salir
+            </button>
+        </div>
+    </div>
+
+    <style>
+        :root {
+            --btnFuenteColor: #4A2E00;
+            --fondoMenu: #695636c4;
+        }
+
+        body {
+            background-image: url(fondo.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+        }
+
+        #logo {
+            margin: auto;
+            position: absolute;
+            width: 700px;
+        }
+
+        .btn-1 {
+            width: 350px;
+            height: 40px;
+            border: none;
+            background: linear-gradient(to right, #bf953f, #faf080, #b38728, #fbf5b7, #aa771c);
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--btnFuenteColor);
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+            transition-duration: 3s;
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.144);
+            background-size: 200% 200%;
+            text-decoration: none;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            margin-bottom: 10px;
+            border-width: 4px;
+            border-style: solid;
+            border-image: linear-gradient(to left, rgb(126, 107, 1), rgb(204, 176, 50)) 1;
+
+        }
+
+        .btn-1:hover {
+            transition-duration: 3s;
+            animation: gradient 5s ease infinite;
+            background-position: right;
+        }
+
+        #div-central {
+            height: 100vh;
+            justify-items: center;
+            position: absolute;
+            height: 140px;
+            padding: 20px;
+            top: 50%;
+            margin-top: -50px;
+            background-color: var(--fondoMenu);
+            border-width: 4px;
+            border-style: solid;
+            border-image: linear-gradient(to left, rgb(126, 107, 1), rgb(204, 176, 50)) 1;
+        }
+
+        #btn-jugar {
+            display: grid;
+            grid-template-columns: repeat(1, 500px);
+            width: 710px;
+        }
+
+        .btn-div {
+            display: grid;
+            grid-template-columns: repeat(2, 350px);
+            gap: 10px;
+            justify-items: center;
+        }
+    </style>
+</body>
+
+
+</html>
