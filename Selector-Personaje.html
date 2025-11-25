@@ -8,40 +8,38 @@
 </head>
 
 <body>
-
+    <!-- atributo data nombre y data id -->
     <section>
-        <div id="div-personajes" class="click">
-            <div class="GranLider">
-                <img src="personajes_medio/GranLider.png" alt="Gran Lider" id="Gran-Lider" class="click"
-                    ruta="personajes_completo/GranLider.png" datos="datos_personaje/Datos_granLider.png">
+        <div id="div-personajes">
+            <div class="div" ruta="personajes_completo/GranLider.png" datos="datos_personaje/Datos_granLider.png"
+                data-id="1">
+                <img src="personajes_medio/GranLider.png" alt="Gran Lider" id="Gran-Lider">
             </div>
-            <div class="Constructor">
-                <img src="" alt="Constructor" id="Constructor" ruta="personajes_completo/Datos_constructor.png"
-                    datos="datos_personaje/Datos_constructor.png">
+            <div class="div" ruta="personajes_completo/Datos_constructor.png"
+                datos="datos_personaje/Datos_constructor.png" data-id="2">
+                <img src="" alt="Constructor">
             </div>
-            <div class="Herrero">
-                <img src="personajes_medio/Herrero.png" alt="Herrero" id="Herrero" class="click"
-                    ruta="personajes_completo/Herrero.png" datos="datos_personaje/Datos_herrero.png">
+            <div class="div" ruta="personajes_completo/Herrero.png" datos="datos_personaje/Datos_herrero.png"
+                data-id="3">
+                <img src="personajes_medio/Herrero.png" alt="Herrero">
             </div>
-            <div class="Mercadera">
-                <img src="personajes_medio/Mercadera.png" alt=" Mercadera" id="Mercadera" class="click"
-                    ruta="personajes_completo/Mercadera.png" datos="datos_personaje/Datos_mercadera.png">
+            <div class="div" ruta="personajes_completo/Mercadera.png" datos="datos_personaje/Datos_mercadera.png"
+                data-id="4">
+                <img src="personajes_medio/Mercadera.png" alt="Mercadera">
             </div>
-            <div class="Sabio">
-                <img src="personajes_medio/Sabio.png" alt="Sabio" id="Sabio" class="click"
-                    ruta="personajes_completo/Sabio.png" datos="datos_personaje/Datos_sabio.png">
+            <div class="div" ruta="personajes_completo/Sabio.png" datos="datos_personaje/Datos_sabio.png" data-id="5">
+                <img src="personajes_medio/Sabio.png" alt="Sabio">
             </div>
-            <div class="Sicario">
-                <img src="personajes_medio/Sicario.png" alt="Sicario" id="Sicario" class="click"
-                    ruta="personajes_completo/Sicario.png" datos="datos_personaje/Datos_sicario.png">
+            <div class="div" ruta="personajes_completo/Sicario.png" datos="datos_personaje/Datos_sicario.png"
+                data-id="6">
+                <img src="personajes_medio/Sicario.png" alt="Sicario">
             </div>
-            <div class="Bandido">
-                <img src="personajes_medio/Bandido.png" alt="Bandido" id="Bandido" class="click"
-                    ruta="personajes_completo/Bandido.png" datos="datos_personaje/Datos_bandido.png">
+            <div class="div" ruta="personajes_completo/Bandido.png" datos="datos_personaje/Datos_bandido.png"
+                data-id="7">
+                <img src="personajes_medio/Bandido.png" alt="Bandido">
             </div>
-            <div class="Minero">
-                <img src="personajes_medio/Minero.png" alt="Minero" id="Minero" class="click"
-                    ruta="personajes_completo/Minero.png" datos="datos_personaje/Datos_minero.png">
+            <div class="div" ruta="personajes_completo/Minero.png" datos="datos_personaje/Datos_minero.png" data-id="8">
+                <img src="personajes_medio/Minero.png" alt="Minero">
             </div>
         </div>
 
@@ -77,12 +75,6 @@
             justify-content: center;
         }
 
-        section {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            border: solid 6px;
-        }
-
         #btn-1 {
             width: 350px;
             height: 40px;
@@ -111,6 +103,12 @@
             transition-duration: 3s;
             animation: gradient 5s ease infinite;
             background-position: right;
+        }
+
+        section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            border: solid 6px;
         }
 
         #div-personajes>div>img {
@@ -144,6 +142,10 @@
 
         #div-personajes {
             border-right: solid 3px;
+        }
+
+        .selected {
+            filter: grayscale();
         }
 
         #div-personajes>div:nth-of-type(1) {
@@ -238,6 +240,7 @@
     <script>
         var imgPersonaje = document.getElementById("img-personaje");
         var imgDatosPersonaje = document.getElementById("img-datos-personaje");
+        var divs = document.getElementsByClassName("div");
 
         // estos son por defecto
         imgPersonaje.src = "personajes_completo/No_personaje.png";
@@ -246,58 +249,21 @@
         imgDatosPersonaje.src = "datos_personaje/No_datos.png";
         imgDatosPersonaje.alt = "No datos";
 
-        document.querySelectorAll(".click").forEach(el => {
+        document.querySelectorAll(".div").forEach(el => {
             el.addEventListener("click", e => {
-                const id = e.target.getAttribute("id");
-                const ruta = e.target.getAttribute("ruta");
-                const datos = e.target.getAttribute("datos");
-                const alt = e.target.getAttribute("alt");
+                const ruta = e.currentTarget.getAttribute("ruta");
+                const datos = e.currentTarget.getAttribute("datos");
+                const alt = e.currentTarget.getAttribute("alt");
 
-                if (id === "Gran-Lider") {
-                    imgPersonaje.src = ruta;
-                    imgDatosPersonaje.src = datos;
-                    imgPersonaje.alt = alt;
-                    imgDatosPersonaje.alt = alt;
-                } else if (id === "Constructor") {
-                    // imgPersonaje.src = ruta;
-                    imgDatosPersonaje.src = datos;
-                    imgPersonaje.alt = alt;
-                    imgDatosPersonaje.alt = alt;
-                } else if (id === "Herrero") {
-                    imgPersonaje.src = ruta;
-                    imgDatosPersonaje.src = datos;
-                    imgPersonaje.alt = alt;
-                    imgDatosPersonaje.alt = alt;
-                } else if (id === "Mercadera") {
-                    imgPersonaje.src = ruta;
-                    imgDatosPersonaje.src = datos;
-                    imgPersonaje.alt = alt;
-                    imgDatosPersonaje.alt = alt;
-                } else if (id === "Sabio") {
-                    imgPersonaje.src = ruta;
-                    imgDatosPersonaje.src = datos;
-                    imgPersonaje.alt = alt;
-                    imgDatosPersonaje.alt = alt;
-                } else if (id === "Sicario") {
-                    imgPersonaje.src = ruta;
-                    imgDatosPersonaje.src = datos;
-                    imgPersonaje.alt = alt;
-                    imgDatosPersonaje.alt = alt;
-                } else if (id === "Bandido") {
-                    imgPersonaje.src = ruta;
-                    imgDatosPersonaje.src = datos;
-                    imgPersonaje.alt = alt;
-                    imgDatosPersonaje.alt = alt;
-                } else if (id === "Minero") {
-                    imgPersonaje.src = ruta;
-                    imgDatosPersonaje.src = datos;
-                    imgPersonaje.alt = alt;
-                    imgDatosPersonaje.alt = alt;
-                } else {
-                    imgPersonaje.src = "personajes_completo/No_personaje.png";
-                    imgPersonaje.alt = "No personaje";
+                for (var i = 0; i < divs.length; i++) {
+                    divs[i].classList.remove('selected');
                 }
 
+                e.currentTarget.classList.add('selected');
+                imgPersonaje.src = ruta;
+                imgDatosPersonaje.src = datos;
+                imgPersonaje.alt = alt;
+                imgDatosPersonaje.alt = alt;
             });
 
         });
